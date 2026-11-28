@@ -73,7 +73,8 @@ def github_pages(token, path, **params):
 
 def commit_days(token, owner, year):
     repositories = list(github_pages(token, "/user/repos", affiliation="owner", per_page=100))
-    repositories = [repo for repo in repositories if repo["owner"]["login"].lower() == owner.lower()]
+    owner_login = owner.casefold()
+    repositories = [repo for repo in repositories if repo["owner"]["login"].casefold() == owner_login]
     if not repositories:
         raise RuntimeError("Token cannot list the requested owner's repositories")
     if not any(repo["private"] for repo in repositories):
@@ -86,11 +87,15 @@ def commit_days(token, owner, year):
     for repo in repositories:
         try:
             commits = github_pages(
-                token, f"/repos/{repo['full_name']}/commits", author=owner, per_page=100,
+                token, f"/repos/{repo['full_name']}/commits", per_page=100,
                 since=start.astimezone(timezone.utc).isoformat(),
                 until=end.astimezone(timezone.utc).isoformat(),
             )
             for commit in commits:
+                # Checking each commit's linked account avoids gaps in GitHub's author filter.
+                author = commit.get("author") or {}
+                if author.get("login", "").casefold() != owner_login:
+                    continue
                 timestamp = commit["commit"]["author"]["date"].replace("Z", "+00:00")
                 authored = datetime.fromisoformat(timestamp).astimezone(SEOUL)
                 if start <= authored < end and commit["sha"] not in seen:
