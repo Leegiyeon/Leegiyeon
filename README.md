@@ -134,7 +134,7 @@ RAG와 Vector DB 기반 서비스에서
 
 <div align="center">
 
-![Giyeon's Commit Signal. 2026년 프로필 저장소의 2월 8일 커밋 2개, 4월 22일과 29일 커밋 각 1개가 청록색 픽셀 G를 완성하는 애니메이션](assets/commit-signal.gif)
+![Giyeon's Commit Signal. 소유한 GitHub 저장소의 연간 커밋 기록이 날짜순으로 켜지며 청록색 픽셀 G를 완성하는 애니메이션](assets/commit-signal.gif)
 
 </div>
 
