@@ -132,6 +132,12 @@ RAG와 Vector DB 기반 서비스에서
 - 운영 환경 이관을 고려한 표준화 및 구조 정리 진행 중
 - 질문 의도에 따라 검색 전략을 조정하고, 매뉴얼의 업무 절차를 단계별로 안내하는 **Agentic RAG 적용 방향** 검토
 
+<div align="center">
+
+![Giyeon's Commit Signal. 2026년 프로필 저장소의 2월 8일 커밋 2개, 4월 22일과 29일 커밋 각 1개가 청록색 픽셀 G를 완성하는 애니메이션](assets/commit-signal.gif)
+
+</div>
+
 ---
 
 ## Selected Projects
