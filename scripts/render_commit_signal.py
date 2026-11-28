@@ -35,18 +35,18 @@ TILE = "#2DD4BF"
 TITLE = ImageFont.load_default(size=21)
 SMALL = ImageFont.load_default(size=13)
 
-GLYPH = (
-    ".####.",
-    "##...#",
-    "##....",
-    "##.###",
-    "##...#",
-    "##...#",
-    ".####.",
+RELAY_PATTERN = (
+    "####........",
+    "....#.......",
+    ".....#......",
+    "......######",
+    ".....#......",
+    "....#.......",
+    "####........",
 )
-PIXELS = [
+RELAY_PIXELS = [
     (column, row)
-    for row, line in enumerate(GLYPH)
+    for row, line in enumerate(RELAY_PATTERN)
     for column, cell in enumerate(line)
     if cell == "#"
 ]
@@ -111,7 +111,6 @@ def commit_days(token, owner, year):
 def draw_frame(year, events, month_ticks, total, seen, x, active_day, pulse=False):
     image = Image.new("RGB", SIZE, BACKGROUND)
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((0, 0, 839, 183), radius=14, outline=BORDER, width=2)
     draw.rounded_rectangle((624, 20, 818, 163), radius=9, fill=PANEL, outline=BORDER)
 
     draw.text((28, 21), "GIYEON'S COMMIT SIGNAL", font=TITLE, fill=INK)
@@ -141,12 +140,15 @@ def draw_frame(year, events, month_ticks, total, seen, x, active_day, pulse=Fals
     draw.text((29, 154), stamp, font=SMALL, fill=TEAL)
     draw.text((599, 154), f"{seen:02d} / {total:02d} COMMITS", font=SMALL, fill=MUTED, anchor="ra")
 
-    for index, (column, row) in enumerate(PIXELS):
-        left = 686 + column * 12
-        top = 40 + row * 12
-        color = TILE if index * total < seen * len(PIXELS) else GRID
-        draw.rounded_rectangle((left, top, left + 9, top + 9), radius=2, fill=color)
-    draw.text((721, 137), "LEE GIYEON", font=SMALL, fill=TEAL if total and seen == total else MUTED, anchor="mt")
+    lit_columns = seen * len(RELAY_PATTERN[0]) // total if total else 0
+    for column, row in RELAY_PIXELS:
+        left = 662 + column * 10
+        top = 48 + row * 10
+        color = GRID
+        if column < lit_columns:
+            color = TEAL if pulse and column == lit_columns - 1 else TILE
+        draw.rectangle((left, top, left + 7, top + 7), fill=color)
+    draw.text((721, 137), "SIGNAL RELAY", font=SMALL, fill=TEAL if total and seen == total else MUTED, anchor="mt")
     return image
 
 

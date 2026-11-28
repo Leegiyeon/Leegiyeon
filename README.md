@@ -134,7 +134,7 @@ RAG와 Vector DB 기반 서비스에서
 
 <div align="center">
 
-![Giyeon's Commit Signal. 소유한 GitHub 저장소의 연간 커밋 기록이 날짜순으로 켜지며 청록색 픽셀 G를 완성하는 애니메이션](assets/commit-signal.gif)
+![Giyeon's Commit Signal. 소유한 GitHub 저장소의 연간 커밋이 날짜순으로 켜지고, 청록색 픽셀 분기기의 두 신호가 한 선으로 합류하는 애니메이션](assets/commit-signal.gif)
 
 </div>
 
